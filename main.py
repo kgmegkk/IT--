@@ -1,33 +1,28 @@
 import asyncio
 import os
-from dotenv import load_dotenv, find_dotenv
-from aiogram.filters import CommandStart
+
 from aiogram import Bot, Dispatcher, types
+from aiogram.filters import CommandStart
+
+from dotenv import find_dotenv, load_dotenv
 
 load_dotenv(find_dotenv())
+
+from handlers.user_private import user_private_router
+
+ALLOWED_UPDATES = ["message, edited_message"]
 
 
 bot = Bot(token=os.getenv("BOT_TOKEN"))
 dp = Dispatcher()
 
 
-@dp.message(CommandStart())
-async def start_cmd(message: types.Message):
-    await message.answer(
-        "Привет! Я бот по опросу кем тебе лучше всего стать в сфере IT!"
-    )
-
-
-@dp.message()
-async def echo(message: types.Message):
-
-    await message.answer(message.text)
-    await message.reply(message.text)
+dp.incide_router(user_private_router)
 
 
 async def main():
     await bot.delete_webhook(drop_pending_updates=True)
-    await dp.start_polling(bot)
+    await dp.start_polling(bot, allowed_updates=ALLOWED_UPDATES)
 
 
 asyncio.run(main())
