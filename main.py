@@ -20,7 +20,13 @@ async def start_cmd(message: types.Message):
 
 @dp.message()
 async def echo(message: types.Message):
-    await message.answer(message.text)
+    text = message.text
+    if text in ["Привет", "привет", "Hi", "hello", "hi"]:
+        await message.answer("Привет)")
+    elif text in ["Пока", "пока", "покеда", "goodbye", "до свидания", "До свидания"]:
+        await message.answer("Пока)")
+    else:
+        await message.answer(message.text)
 
 
 async def main():
