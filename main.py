@@ -1,13 +1,13 @@
 import asyncio
 import os
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from aiogram.filters import CommandStart
-
-load_dotenv()
 from aiogram import Bot, Dispatcher, types
 
-TOKEN = os.getenv("BOT_TOKEN")
-bot = Bot(token=TOKEN)
+load_dotenv(find_dotenv())
+
+
+bot = Bot(token=os.getenv("TOKEN"))
 dp = Dispatcher()
 
 
@@ -20,16 +20,13 @@ async def start_cmd(message: types.Message):
 
 @dp.message()
 async def echo(message: types.Message):
-    text = message.text
-    if text in ["Привет", "привет", "Hi", "hello", "hi"]:
-        await message.answer("Привет)")
-    elif text in ["Пока", "пока", "покеда", "goodbye", "до свидания", "До свидания"]:
-        await message.answer("Пока)")
-    else:
-        await message.answer(message.text)
+
+    await message.answer(message.text)
+    await message.reply(message.text)
 
 
 async def main():
+    await bot.delete_webhook(drop_pending_updates=True)
     await dp.start_polling(bot)
 
 
