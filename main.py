@@ -17,7 +17,7 @@ bot = Bot(token=os.getenv("BOT_TOKEN"))
 dp = Dispatcher()
 
 
-dp.incide_router(user_private_router)
+dp.include_router(user_private_router)
 
 
 async def main():
