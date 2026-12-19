@@ -7,7 +7,7 @@ from aiogram import Bot, Dispatcher, types
 load_dotenv(find_dotenv())
 
 
-bot = Bot(token=os.getenv("TOKEN"))
+bot = Bot(token=os.getenv("BOT_TOKEN"))
 dp = Dispatcher()
 
 
