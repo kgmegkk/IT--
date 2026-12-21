@@ -6,24 +6,20 @@ user_private_router = Router()
 
 @user_private_router.message(
     or_f(
-        CommandStart(), 
-        F.text.lower().contains('старт')
-         F.text.lower().contains('запуск')
-        )
+        CommandStart(),
+        F.text.lower().contains("старт"),
+        F.text.lower().contains("запуск"),
+    )
 )
-
 async def start_cmd(message: types.Message):
     await message.answer("Привет!")
 
 
 @user_private_router.message(
     or_f(
-        Command("menu"),
-        F.text.lower().contains('мен'),
-        F.text.lower().contains('глав')
+        Command("menu"), F.text.lower().contains("мен"), F.text.lower().contains("глав")
     )
 )
-
 async def menu_cmd(message: types.Message):
     await message.answer("Вот меню")
 
@@ -31,12 +27,10 @@ async def menu_cmd(message: types.Message):
 @user_private_router.message(
     or_f(
         Command("about"),
-        F.text.lower().contains('о теб'),
-        F.text.lower().contains('обо мн')
+        F.text.lower().contains("о теб"),
+        F.text.lower().contains("обо мн"),
     )
 )
-       
-    
 async def about_cmd(message: types.Message):
     await message.answer(
         "Я телеграмм бот, который поможет тебе выбрать специальность в IT!"
