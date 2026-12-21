@@ -1,31 +1,42 @@
 from aiogram import F, types, Router
-from aiogram.filters import CommandStart, Command
+from aiogram.filters import or_f, CommandStart, Command
 
 user_private_router = Router()
 
 
-@user_private_router.message(CommandStart())
 @user_private_router.message(
-    F.text.lower().contains("старт") | F.text.lower().contains("запуск")
+    or_f(
+        CommandStart(), 
+        F.text.lower().contains('старт')
+         F.text.lower().contains('запуск')
+        )
 )
+
 async def start_cmd(message: types.Message):
     await message.answer("Привет!")
 
 
-@user_private_router.message(Command("menu"))
 @user_private_router.message(
-    F.text.lower().contains("меню") | F.text.lower().contains("глав")
+    or_f(
+        Command("menu"),
+        F.text.lower().contains('мен'),
+        F.text.lower().contains('глав')
+    )
 )
+
 async def menu_cmd(message: types.Message):
     await message.answer("Вот меню")
 
 
 @user_private_router.message(
-    Command("about")
-    @ user_private_router.message(
-        F.text.lower().contains("о боте") | F.text.lower().contains("обо мне")
+    or_f(
+        Command("about"),
+        F.text.lower().contains('о теб'),
+        F.text.lower().contains('обо мн')
     )
 )
+       
+    
 async def about_cmd(message: types.Message):
     await message.answer(
         "Я телеграмм бот, который поможет тебе выбрать специальность в IT!"
