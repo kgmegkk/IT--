@@ -24,3 +24,8 @@ async def about_cmd(message: types.Message):
 @user_private_router.message(F.text)
 async def ost_cmd(message: types.Message):
     await message.answer("Введите команду")
+
+
+@user_private_router.message(F.photo)
+async def ost2_cmd(message: types.Message):
+    await message.answer("Введите команду")
