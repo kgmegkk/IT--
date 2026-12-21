@@ -6,11 +6,16 @@ user_private_router = Router()
 
 @user_private_router.message(CommandStart())
 async def start_cmd(message: types.Message):
-    await message.answer(
-        "Привет! Я бот по опросу кем тебе лучше всего стать в сфере IT!"
-    )
+    await message.answer("Привет!")
 
 
 @user_private_router.message(Command("menu"))
 async def menu_cmd(message: types.Message):
     await message.answer("Вот меню")
+
+
+@user_private_router.message(Command("about"))
+async def about_cmd(message: types.Message):
+    await message.answer(
+        "Я телеграмм бот, который поможет тебе выбрать специальность в IT!"
+    )
