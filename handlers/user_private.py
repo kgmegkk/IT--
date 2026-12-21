@@ -21,11 +21,13 @@ async def about_cmd(message: types.Message):
     )
 
 
-@user_private_router.message(F.text)
+# @user_private_router.message((F.text.contains('пап')) | (F.text.lower() == 'папа рэпер'))
+# async def about_cmd(message: types.Message):
+# await message.answer(
+# "Я телеграмм бот, который поможет тебе выбрать специальность в IT!"
+# )
+
+
+@user_private_router.message()
 async def ost_cmd(message: types.Message):
-    await message.answer("Введите команду")
-
-
-@user_private_router.message(F.photo)
-async def ost2_cmd(message: types.Message):
     await message.answer("Введите команду")
