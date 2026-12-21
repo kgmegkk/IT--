@@ -1,4 +1,4 @@
-from aiogram import types, Router
+from aiogram import F, types, Router
 from aiogram.filters import CommandStart, Command
 
 user_private_router = Router()
@@ -19,3 +19,8 @@ async def about_cmd(message: types.Message):
     await message.answer(
         "Я телеграмм бот, который поможет тебе выбрать специальность в IT!"
     )
+
+
+@user_private_router.message(F.text)
+async def ost_cmd(message: types.Message):
+    await message.answer("Введите команду")
