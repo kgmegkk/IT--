@@ -1,5 +1,5 @@
 from aiogram import types, Router
-from aiogram.filters import CommandStart
+from aiogram.filters import CommandStart, Command
 
 user_private_router = Router()
 
@@ -11,6 +11,6 @@ async def start_cmd(message: types.Message):
     )
 
 
-@user_private_router.message()
-async def echo(message: types.Message):
-    await message.answer(message.text)
+@user_private_router.message(Command("menu"))
+async def menu_cmd(message: types.Message):
+    await message.answer("Вот меню")
