@@ -4,17 +4,17 @@ from aiogram.filters import CommandStart, Command
 user_private_router = Router()
 
 
+@user_private_router.message(CommandStart())
 @user_private_router.message(
-    CommandStart()
-    | F.text.lower().contains("старт")
-    | F.text.lower().contains("запуск")
+    F.text.lower().contains("старт") | F.text.lower().contains("запуск")
 )
 async def start_cmd(message: types.Message):
     await message.answer("Привет!")
 
 
+@user_private_router.message(Command("menu"))
 @user_private_router.message(
-    Command("menu") | F.text.lower().contains("меню") | F.text.lower().contains("глав")
+    F.text.lower().contains("меню") | F.text.lower().contains("глав")
 )
 async def menu_cmd(message: types.Message):
     await message.answer("Вот меню")
@@ -22,8 +22,9 @@ async def menu_cmd(message: types.Message):
 
 @user_private_router.message(
     Command("about")
-    | F.text.lower().contains("о боте")
-    | F.text.lower().contains("обо мне")
+    @ user_private_router.message(
+        F.text.lower().contains("о боте") | F.text.lower().contains("обо мне")
+    )
 )
 async def about_cmd(message: types.Message):
     await message.answer(
