@@ -2,7 +2,7 @@ from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemo
 
 start_kb = ReplyKeyboardMarkup(
     keyboard=[
-        [KeyboardButton(text="о боте"), KeyboardButton(text="Про сам тест")],
+        [KeyboardButton(text="о боте"), KeyboardButton(text="про сам тест")],
     ],
     resize_keyboard=True,
 )
