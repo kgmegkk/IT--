@@ -8,4 +8,4 @@ start_kb = ReplyKeyboardMarkup(
 )
 
 
-del_kbd = ReplyKeyboardRemove
+del_kbd = ReplyKeyboardRemove()
