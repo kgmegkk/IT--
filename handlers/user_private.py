@@ -38,8 +38,8 @@ async def about_cmd(message: types.Message):
 @user_private_router.message(
     or_f(
         Command("test about"),
-        F.text.lower().contains("про сам тест"),
-        F.text.lower().contains("тес"),
+        F.text.lower().contains("об тесте"),
+        F.text.lower().contains("тест"),
     )
 )
 async def about_cmd1(message: types.Message):
