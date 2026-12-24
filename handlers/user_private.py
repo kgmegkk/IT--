@@ -1,24 +1,20 @@
 from aiogram import F, types, Router
 from aiogram.filters import or_f, CommandStart, Command
-from kbds import reply
+
+# from kbds import reply
 
 user_private_router = Router()
 
 
-@user_private_router.message(CommandStart())
-async def start1_cmd(message: types.Message):
-    await message.answer("Привет, я бот опросник в IT", reply_markup=reply.start_kb)
-
-
-# @user_private_router.message(
-# or_f(
-# CommandStart(),
-# F.text.lower().contains("старт"),
-# F.text.lower().contains("запуск"),
-# )
-# )
+@user_private_router.message(
+    or_f(
+        CommandStart(),
+        F.text.lower().contains("старт"),
+        F.text.lower().contains("запуск"),
+    )
+)
 async def start_cmd(message: types.Message):
-    await message.answer("Привет!")
+    await message.answer("Привет, я бот опросник в IT")
 
 
 @user_private_router.message(
@@ -50,7 +46,7 @@ async def about_cmd1(message: types.Message):
     await message.answer(
         "В тесте будет 6 вопросов, в которых будут спрашивать, чем тебе больше нравится заниматься в IT. "
         "По итогу теста тебе будет результат...",
-        reply_markup=reply.del_kbd,
+        # reply_markup=reply.del_kbd
     )
 
 
