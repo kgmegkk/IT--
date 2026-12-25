@@ -51,9 +51,9 @@ async def about_cmd2(message: types.Message):
 
 @user_private_router.message(
     or_f(
-        Command("start_test"),
+        Command("test_start"),
         F.text.lower().contains("тест"),
-        F.text.lower().contains("нач"),
+        F.text.lower().contains("запуск"),
     )
 )
 async def start_cmd2(message: types.Message):
