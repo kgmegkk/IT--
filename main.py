@@ -1,6 +1,7 @@
 import asyncio
 import os
 
+from aiogram.fsm.strategy import FSMStrategy
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import CommandStart
 
@@ -15,7 +16,7 @@ ALLOWED_UPDATES = ["message, edited_message"]
 
 
 bot = Bot(token=os.getenv("BOT_TOKEN"))
-dp = Dispatcher()
+dp = Dispatcher(fsm_stategy=FSMStrategy.USER_IN_CHAT)
 
 
 dp.include_router(user_private_router)

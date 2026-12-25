@@ -1,5 +1,8 @@
 from aiogram import F, types, Router
 from aiogram.filters import or_f, CommandStart, Command
+from aiogram.fsm.context import FSMContext
+from kbds.reply import start_kb1
+from aiogram.types import ReplyKeyboardRemove
 
 # from kbds import reply
 
@@ -36,17 +39,27 @@ async def about_cmd(message: types.Message):
 
 
 @user_private_router.message(
-    or_f(
-        Command("test_about"),
-        F.text.lower().contains("о тесте"),
-        F.text.lower().contains("тест"),
-    )
+    or_f(Command("test_about"), F.text.lower().contains("о тесте"))
 )
-async def about_cmd1(message: types.Message):
+async def about_cmd2(message: types.Message):
     await message.answer(
         "В тесте будет 6 вопросов, в которых будут спрашивать, чем тебе больше нравится заниматься в IT. "
         "По итогу теста тебе будет результат...",
         # reply_markup=reply.del_kbd
+    )
+
+
+@user_private_router.message(
+    or_f(
+        Command("start_test"),
+        F.text.lower().contains("тест"),
+        F.text.lower().contains("нач"),
+    )
+)
+async def start_cmd2(message: types.Message):
+    await message.answer(
+        "В тесте будет 6 вопросов. Ты готов?",
+        reply_markup=start_kb1.as_markup(resize_keyboard=True),
     )
 
 
