@@ -20,28 +20,8 @@ async def start_cmd(message: types.Message):
     await message.answer("Привет, я бот опросник в IT")
 
 
-@user_private_router.message(
-    or_f(
-        Command("menu"), F.text.lower().contains("мен"), F.text.lower().contains("глав")
-    )
-)
-@user_private_router.message(
-    or_f(
-        Command("about"),
-        F.text.lower().contains("теб"),
-        F.text.lower().contains("о бот"),
-    )
-)
+@user_private_router.message(or_f(Command("about"), F.text.lower().contains("о тесте")))
 async def about_cmd(message: types.Message):
-    await message.answer(
-        "Я телеграмм бот, который поможет тебе выбрать специальность в IT!"
-    )
-
-
-@user_private_router.message(
-    or_f(Command("test_about"), F.text.lower().contains("о тесте"))
-)
-async def about_cmd2(message: types.Message):
     await message.answer(
         "В тесте будет 6 вопросов, в которых будут спрашивать, чем тебе больше нравится заниматься в IT. "
         "По итогу теста тебе будет результат...",
@@ -51,7 +31,7 @@ async def about_cmd2(message: types.Message):
 
 @user_private_router.message(
     or_f(
-        Command("test_start"),
+        Command("test"),
         F.text.lower().contains("тест"),
         F.text.lower().contains("запуск"),
     )
