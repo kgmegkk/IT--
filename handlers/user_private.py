@@ -46,8 +46,8 @@ async def start_cmd2(message: types.Message, state: FSMContext):
     await state.set_state(Survey.start)
 
 
-@user_private_router(StateFilter("*"), Command("отмена"))
-@user_private_router(StateFilter("*"), F.text.casefold() == "отмена")
+@user_private_router.message(StateFilter("*"), Command("отмена"))
+@user_private_router.message(StateFilter("*"), F.text.casefold() == "отмена")
 async def otm(message: type.Message, state: FSMContext):
 
     curent_state = await state.get_state()
