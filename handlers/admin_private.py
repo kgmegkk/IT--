@@ -11,7 +11,7 @@ from handlers.states import texts, Survey
 admin_private_router = Router()
 
 
-@admin_private_router(Survey.start, F.text.lower() == "да")
+@admin_private_router.message(Survey.start, F.text.lower() == "да")
 async def opr1(message: types.Message, state: FSMContext):
     await message.answer(
         "Убираю старое меню...",
