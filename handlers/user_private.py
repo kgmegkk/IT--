@@ -55,7 +55,7 @@ async def otm(message: types.Message, state: FSMContext):
     if curent_state is None:
         return
     await state.clear()
-    await message.answer("Действия отменены", reply_markup=ReplyKeyboardRemove)
+    await message.answer("Действия отменены", reply_markup=ReplyKeyboardRemove())
 
 
 @user_private_router.message(StateFilter("*"), Command("назад"))
