@@ -58,8 +58,8 @@ async def otm(message: type.Message, state: FSMContext):
     await message.answer("Действия отменены", reply_markup=ReplyKeyboardRemove)
 
 
-@user_private_router(StateFilter("*"), Command("назад"))
-@user_private_router(StateFilter("*"), F.text.casefold() == "назад")
+@user_private_router.message(StateFilter("*"), Command("назад"))
+@user_private_router.message(StateFilter("*"), F.text.casefold() == "назад")
 async def otm(message: type.Message, state: FSMContext):
 
     curent_state = await state.get_state()
