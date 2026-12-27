@@ -1,8 +1,10 @@
 from aiogram import F, types, Router
-from aiogram.filters import or_f, CommandStart, Command
+from aiogram.filters import or_f, CommandStart, Command, StateFilter
 from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State
 from kbds.reply import start_kb1
 from aiogram.types import ReplyKeyboardRemove
+from handlers.admin_private import Survey
 
 # from kbds import reply
 
@@ -36,11 +38,47 @@ async def about_cmd(message: types.Message):
         F.text.lower().contains("запуск"),
     )
 )
-async def start_cmd2(message: types.Message):
+async def start_cmd2(message: types.Message, state: FSMContext):
     await message.answer(
         "В тесте будет 6 вопросов. Ты готов?",
         reply_markup=start_kb1.as_markup(resize_keyboard=True),
     )
+    await state.set_state(Survey.start)
+
+
+@user_private_router(StateFilter("*"), Command("отмена"))
+@user_private_router(StateFilter("*"), F.text.casefold() == "отмена")
+async def otm(message: type.Message, state: FSMContext):
+
+    curent_state = await state.get_state()
+
+    if curent_state is None:
+        return
+    await state.clear()
+    await message.answer("Действия отменены", reply_markup=ReplyKeyboardRemove)
+
+
+@user_private_router(StateFilter("*"), Command("назад"))
+@user_private_router(StateFilter("*"), F.text.casefold() == "назад")
+async def otm(message: type.Message, state: FSMContext):
+
+    curent_state = await state.get_state()
+
+    if curent_state == Survey.q1:
+        await message.answer(
+            'Предыдущего шага нету, если вы хотите польностью выйти введите команду "отмена"'
+        )
+        return
+
+    previous = None
+    for step in Survey.__all_states__:
+        if step.state == previous:
+            await state.set_state(previous)
+            await message.answer(
+                f"Вы вернулись на прошлый шаг \n {Survey.texts[previous.state]} "
+            )
+            return
+    previous = step
 
 
 # @user_private_router.message((F.text.lower().contains('о боте')) | (F.text.lower().contains('обо мне'))

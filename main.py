@@ -10,6 +10,7 @@ from dotenv import find_dotenv, load_dotenv
 load_dotenv(find_dotenv())
 
 from handlers.user_private import user_private_router
+from handlers.admin_private import admin_private_router
 from common.bot_cmds_list import private
 
 ALLOWED_UPDATES = ["message, edited_message"]
@@ -20,6 +21,7 @@ dp = Dispatcher(fsm_stategy=FSMStrategy.USER_IN_CHAT)
 
 
 dp.include_router(user_private_router)
+dp.include_router(admin_private_router)
 
 
 async def main():
