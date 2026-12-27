@@ -72,13 +72,13 @@ async def otm1(message: types.Message, state: FSMContext):
 
     previous = None
     for step in Survey.__all_states__:
-        if step.state == previous:
+        if step.state == curent_state:
             await state.set_state(previous)
             await message.answer(
-                f"Вы вернулись на прошлый шаг \n {Survey.texts[previous.state]} "
+                f"Вы вернулись на прошлый шаг \n {texts[previous.state]} "
             )
             return
-    previous = step
+        previous = step
 
 
 # @user_private_router.message((F.text.lower().contains('о боте')) | (F.text.lower().contains('обо мне'))
