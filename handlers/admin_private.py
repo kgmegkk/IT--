@@ -24,7 +24,7 @@ async def opr1(message: types.Message, state: FSMContext):
     await state.set_state(Survey.q1)
 
 
-@admin_private_router.callback_query(Survey.start, F.data.startswith("нет"))
+@admin_private_router.message(Survey.start, F.text.lower() == "нет")
 async def net(callback: types.Message, state: FSMContext):
     await callback.message.answer(
         "Ок, тест отменен. Возвращайся, когда будешь готов!",

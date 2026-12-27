@@ -20,8 +20,8 @@ bot = Bot(token=os.getenv("BOT_TOKEN"))
 dp = Dispatcher(fsm_stategy=FSMStrategy.USER_IN_CHAT)
 
 
-dp.include_router(user_private_router)
 dp.include_router(admin_private_router)
+dp.include_router(user_private_router)
 
 
 async def main():
