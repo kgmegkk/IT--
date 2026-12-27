@@ -58,7 +58,7 @@ async def answer_q2(callback: types.CallbackQuery, state: FSMContext):
 
 
 @admin_private_router.callback_query(Survey.q3, F.data.startwith("q3_"))
-async def answer(callback: types.CallbackQuery, state: FSMContext):
+async def answer3(callback: types.CallbackQuery, state: FSMContext):
     await callback.message.edit_reply_markup(reply_markup=None)
     await state.update_data(q3=callback.data)
     await callback.message.answer(
@@ -70,7 +70,7 @@ async def answer(callback: types.CallbackQuery, state: FSMContext):
 
 
 @admin_private_router.callback_query(Survey.q4, F.data.startswith("q4_"))
-async def opr5(callback: types.CallbackQuery, state: FSMContext):
+async def answer4(callback: types.CallbackQuery, state: FSMContext):
     await state.update_data(q4=callback.data)
     await callback.message.edit_reply_markup(reply_markup=None)
     await callback.message.answer(
@@ -82,7 +82,7 @@ async def opr5(callback: types.CallbackQuery, state: FSMContext):
 
 
 @admin_private_router.callback_query(Survey.q5, F.data.startswith("q5_"))
-async def opr5(callback: types.CallbackQuery, state: FSMContext):
+async def answer5(callback: types.CallbackQuery, state: FSMContext):
     await state.update_data(q5=callback.data)
     await callback.message.edit_reply_markup(reply_markup=None)
     await callback.message.answer(
