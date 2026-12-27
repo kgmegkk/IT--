@@ -56,7 +56,7 @@ async def answer_q2(callback: types.CallbackQuery, state: FSMContext):
     await callback.answer()
 
 
-@admin_private_router.callback_query(Survey.q3, F.data.startwith("q3_"))
+@admin_private_router.callback_query(Survey.q3, F.data.startswith("q3_"))
 async def answer3(callback: types.CallbackQuery, state: FSMContext):
     await callback.message.edit_reply_markup(reply_markup=None)
     await state.update_data(q3=callback.data)
