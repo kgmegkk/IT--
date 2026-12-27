@@ -10,6 +10,41 @@ from handlers.states import texts, Survey
 admin_private_router = Router()
 
 
+@admin_private_router.message(StateFilter("*"), Command("отмена"))
+@admin_private_router.message(StateFilter("*"), F.text.casefold() == "отмена")
+async def otm(message: types.Message, state: FSMContext):
+
+    curent_state = await state.get_state()
+
+    if curent_state is None:
+        return
+    await state.clear()
+    await message.answer("Действия отменены", reply_markup=ReplyKeyboardRemove())
+
+
+@admin_private_router.message(StateFilter("*"), Command("назад"))
+@admin_private_router.message(StateFilter("*"), F.text.casefold() == "назад")
+async def otm1(message: types.Message, state: FSMContext):
+
+    curent_state = await state.get_state()
+
+    if curent_state == Survey.q1:
+        await message.answer(
+            'Предыдущего шага нету, если вы хотите польностью выйти введите команду "отмена"'
+        )
+        return
+
+    previous = None
+    for step in Survey.__all_states__:
+        if step.state == curent_state:
+            await state.set_state(previous)
+            await message.answer(
+                f"Вы вернулись на прошлый шаг \n {texts[previous.state]} "
+            )
+            return
+        previous = step
+
+
 @admin_private_router.message(Survey.start, F.text.lower() == "да")
 async def opr1(message: types.Message, state: FSMContext):
     await message.answer(
