@@ -4,7 +4,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from kbds.reply import start_kb1
 from aiogram.types import ReplyKeyboardRemove
-from handlers.admin_private import Survey
 from kbds.inline import kb1, kb2, kb3, kb4, kb5, kb6
 from handlers.states import texts, Survey
 
@@ -25,8 +24,8 @@ async def opr1(message: types.Message, state: FSMContext):
 
 
 @admin_private_router.message(Survey.start, F.text.lower() == "нет")
-async def net(callback: types.Message, state: FSMContext):
-    await callback.message.answer(
+async def net(message: types.Message, state: FSMContext):
+    await message.answer(
         "Ок, тест отменен. Возвращайся, когда будешь готов!",
         reply_markup=ReplyKeyboardRemove(),
     )
