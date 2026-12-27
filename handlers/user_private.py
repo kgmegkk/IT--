@@ -48,7 +48,7 @@ async def start_cmd2(message: types.Message, state: FSMContext):
 
 @user_private_router.message(StateFilter("*"), Command("отмена"))
 @user_private_router.message(StateFilter("*"), F.text.casefold() == "отмена")
-async def otm(message: type.Message, state: FSMContext):
+async def otm(message: types.Message, state: FSMContext):
 
     curent_state = await state.get_state()
 
@@ -60,7 +60,7 @@ async def otm(message: type.Message, state: FSMContext):
 
 @user_private_router.message(StateFilter("*"), Command("назад"))
 @user_private_router.message(StateFilter("*"), F.text.casefold() == "назад")
-async def otm(message: type.Message, state: FSMContext):
+async def otm(message: types.Message, state: FSMContext):
 
     curent_state = await state.get_state()
 
