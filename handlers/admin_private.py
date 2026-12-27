@@ -62,7 +62,7 @@ async def answer3(callback: types.CallbackQuery, state: FSMContext):
     await state.update_data(q3=callback.data)
     await callback.message.answer(
         "Вопрос 4: Какой школьный или учебный формат работы тебе ближе?",
-        reply_markup=kb3,
+        reply_markup=kb4,
     )
     await state.set_state(Survey.q4)
     await callback.answer()
