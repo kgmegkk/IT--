@@ -6,27 +6,7 @@ from kbds.reply import start_kb1
 from aiogram.types import ReplyKeyboardRemove
 from handlers.admin_private import Survey
 from kbds.inline import kb1, kb2, kb3, kb4, kb5, kb6
-
-
-class Survey(StatesGroup):
-    start = State()
-    q1 = State()
-    q2 = State()
-    q3 = State()
-    q4 = State()
-    q5 = State()
-    result = State()
-
-    texts = {  # noqa: RUF012
-        "Survey:q1": "Вопрос 1: Представь, что твоя команда делает новое приложение для доставки еды. За что ты захочешь отвечать?",
-        "Survey:q2": "Вопрос 2: Какая задача на день звучит для тебя интереснее всего?",
-        "Survey:q3": "Вопрос 3: Что тебя больше всего раздражает в плохо сделанных сайтах или играх?",
-        "Survey:q4": "Вопрос 4: Какой школьный или учебный формат работы тебе ближе?",
-        "Survey:q5": "Вопрос 5: От чего ты получишь главный кайф в конце рабочего месяца?",
-        "Survey:q6": "Вопрос 6: Как ты обычно решаешь сложную проблему?",
-        "Survey:result": "Твой результат...",
-    }
-
+from handlers.states import texts, Survey
 
 admin_private_router = Router()
 

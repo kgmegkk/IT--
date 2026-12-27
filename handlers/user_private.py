@@ -4,7 +4,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State
 from kbds.reply import start_kb1
 from aiogram.types import ReplyKeyboardRemove
-from handlers.admin_private import Survey
+from handlers.states import Survey, texts
 
 # from kbds import reply
 
