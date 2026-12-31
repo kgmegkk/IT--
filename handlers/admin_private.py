@@ -10,6 +10,39 @@ from handlers.states import texts, Survey
 admin_private_router = Router()
 
 
+def calculate_result(data: dict) -> str:
+    scores = {
+        "analyst": 0,
+        "product": 0,
+        "project": 0,
+        "sales": 0,
+    }
+
+    for value in data.values():
+        for role in scores:
+            if role in value:
+                scores[role] += 1
+
+    best = max(scores, key=scores.get)
+
+    return best
+
+
+result_names = {
+    "analyst": "Аналитик",
+    "product": "Продакт-менеджер",
+    "project": "Проджект-менеджер",
+    "sales": "Менеджер по продажам в IT",
+}
+
+why_texts = {
+    "analyst": "Тебе нравится находить закономерности в данных и понимать, почему что-то работает именно так.",
+    "product": "Ты любишь придумывать идеи, улучшать продукт и думать о пользователях.",
+    "project": "Тебе хорошо даётся планирование, сроки и координация людей.",
+    "sales": "Ты умеешь общаться с людьми, убеждать и договариваться.",
+}
+
+
 @admin_private_router.message(StateFilter("*"), Command("отмена"))
 @admin_private_router.message(StateFilter("*"), F.text.casefold() == "отмена")
 async def otm(message: types.Message, state: FSMContext):
@@ -130,10 +163,13 @@ async def answer5(callback: types.CallbackQuery, state: FSMContext):
 async def res(callback: types.CallbackQuery, state: FSMContext):
     await state.update_data(q6=callback.data)
     data = await state.get_data()
-
-    # result = calculate_result(data)
+    result_key = calculate_result(data)
+    name = result_names[result_key]
+    why = why_texts[result_key]
 
     await callback.message.edit_reply_markup(reply_markup=None)
-    await callback.message.answer("Твой результат...")
+    await callback.message.answer(
+        f"Твой результат: {name}\n\nПочему тебе это подойдёт:\n{why}"
+    )
     await state.clear()
     await callback.answer()
