@@ -35,6 +35,7 @@ def calculate_result(data: dict) -> str:
 
 @admin_private_router.message(Command("stats"))
 async def stats_cmd(message: types.Message):
+    await message.answer(f"DEBUG: my_id={message.from_user.id}, Admin={Admin}")
     if str(message.from_user.id) != Admin:
         await message.answer("Эта команда только для администратора.")
         return
