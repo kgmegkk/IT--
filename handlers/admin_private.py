@@ -6,8 +6,11 @@ from kbds.reply import start_kb1
 from aiogram.types import ReplyKeyboardRemove
 from kbds.inline import kb1, kb2, kb3, kb4, kb5, kb6
 from handlers.states import texts, Survey
+from handlers.database import init_db, save_result, get_profession, get_stats
 
 admin_private_router = Router()
+
+init_db()
 
 
 def calculate_result(data: dict) -> str:
@@ -26,21 +29,6 @@ def calculate_result(data: dict) -> str:
     best = max(scores, key=scores.get)
 
     return best
-
-
-result_names = {
-    "analyst": "Аналитик",
-    "product": "Продакт-менеджер",
-    "project": "Проджект-менеджер",
-    "sales": "Менеджер по продажам в IT",
-}
-
-why_texts = {
-    "analyst": "Тебе нравится находить закономерности в данных и понимать, почему что-то работает именно так.",
-    "product": "Ты любишь придумывать идеи, улучшать продукт и думать о пользователях.",
-    "project": "Тебе хорошо даётся планирование, сроки и координация людей.",
-    "sales": "Ты умеешь общаться с людьми, убеждать и договариваться.",
-}
 
 
 @admin_private_router.message(StateFilter("*"), Command("отмена"))
@@ -164,8 +152,11 @@ async def res(callback: types.CallbackQuery, state: FSMContext):
     await state.update_data(q6=callback.data)
     data = await state.get_data()
     result_key = calculate_result(data)
-    name = result_names[result_key]
-    why = why_texts[result_key]
+    name, why = get_profession(result_key)
+
+    save_result(
+        callback.from_user.id, callback.from_user.username or "unknown", result_key
+    )
 
     await callback.message.edit_reply_markup(reply_markup=None)
     await callback.message.answer(
