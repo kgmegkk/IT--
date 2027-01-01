@@ -7,10 +7,12 @@ from aiogram.types import ReplyKeyboardRemove
 from kbds.inline import kb1, kb2, kb3, kb4, kb5, kb6
 from handlers.states import texts, Survey
 from handlers.database import init_db, save_result, get_profession, get_stats
+import os
 
 admin_private_router = Router()
 
 init_db()
+Admin = int(os.getenv("ADMIN_ID", "0"))
 
 
 def calculate_result(data: dict) -> str:
@@ -29,6 +31,21 @@ def calculate_result(data: dict) -> str:
     best = max(scores, key=scores.get)
 
     return best
+
+
+@admin_private_router.message(Command("stats"))
+async def stats_cmd(message: types.Message):
+    if str(message.from_user.id) != Admin:
+        await message.answer("Эта команда только для администратора.")
+        return
+
+    rows = get_stats()
+    if not rows:
+        await message.answer("Пока нет данных.")
+        return
+
+    text = "\n".join(f"{r}: {count}" for r, count in rows)
+    await message.answer(f"Статистика по профессиям:\n{text}")
 
 
 @admin_private_router.message(StateFilter("*"), Command("отмена"))
