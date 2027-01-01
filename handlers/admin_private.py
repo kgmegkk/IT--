@@ -151,12 +151,13 @@ async def answer5(callback: types.CallbackQuery, state: FSMContext):
 async def res(callback: types.CallbackQuery, state: FSMContext):
     await state.update_data(q6=callback.data)
     data = await state.get_data()
+
     result_key = calculate_result(data)
-    name, why = get_profession(result_key)
 
     save_result(
         callback.from_user.id, callback.from_user.username or "unknown", result_key
     )
+    name, why = get_profession(result_key)
 
     await callback.message.edit_reply_markup(reply_markup=None)
     await callback.message.answer(
